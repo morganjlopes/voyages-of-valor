@@ -1,25 +1,18 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found | Voyages of Valor</title>
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Wix+Madefor+Text:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css">
-</head>
-<body>
-  <main class="hero" style="min-height:100dvh;display:grid;place-items:center">
-    <div class="container narrow">
-      <div class="suggest-card">
-        <img src="assets/img/mark.png" width="96" height="96" alt="" style="margin:0 auto 1.5rem;width:96px">
-        <h1 style="font-size:clamp(2rem,4vw,3rem)">This voyage took a wrong turn</h1>
-        <p>The page you're looking for isn't here. Let's get you back to the stories.</p>
-        <a class="btn btn-primary" href="./">Back to Voyages of Valor</a>
+---
+title: Page not found
+permalink: /404.html
+sitemap: false
+---
+<section class="hero">
+  <div class="container narrow">
+    <div class="suggest-card not-found">
+      <img src="{{ '/assets/img/mark.png' | relative_url }}" width="96" height="96" alt="">
+      <h1>This voyage took a wrong turn</h1>
+      <p>The page you're looking for isn't here. Let's get you back to the stories.</p>
+      <div class="button-row button-row--center">
+        <a class="btn btn-primary" href="{{ '/books/' | relative_url }}">Browse the books</a>
+        <a class="btn btn-outline" href="{{ '/' | relative_url }}">Go home</a>
       </div>
     </div>
-  </main>
-</body>
-</html>
+  </div>
+</section>

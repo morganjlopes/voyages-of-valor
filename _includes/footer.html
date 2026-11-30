@@ -1,0 +1,37 @@
+{%- assign footer_books = site.pages | where: "layout", "book" | sort: "order" -%}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="{{ '/assets/img/logo.webp' | relative_url }}" width="720" height="227" loading="lazy" alt="Voyages of Valor">
+        <p>Illustrated stories of ordinary people performing extraordinary acts for God, designed to nurture your child's faith.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading"><a href="{{ '/books/' | relative_url }}">Books</a></h2>
+        <ul role="list">
+          {%- for book in footer_books %}
+          <li><a href="{{ book.url | relative_url }}">{{ book.person }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Support</h2>
+        <ul role="list">
+          <li><a href="{{ '/#get-involved' | relative_url }}">Become a patron</a></li>
+          <li><a href="{{ '/#faq' | relative_url }}">FAQ</a></li>
+          <li><a href="mailto:{{ site.order_email }}?subject=Hero%20suggestion%20for%20Voyages%20of%20Valor">Suggest a hero</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Contact</h2>
+        <ul role="list">
+          <li><a href="mailto:{{ site.order_email }}">{{ site.order_email }}</a></li>
+          <li>Veteran and Mom Owned Bookstore</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>{{ site.time | date: "%Y" }}</span> Voyages of Valor. Artisanal books for young believers. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

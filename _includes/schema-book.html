@@ -1,0 +1,31 @@
+{%- assign book = include.book -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ book.title | jsonify }},
+    "description": {{ book.description | jsonify }},
+    "image": {{ book.cover | absolute_url | jsonify }},
+    "url": {{ book.url | absolute_url | jsonify }},
+    "category": "Children's Books",
+    "brand": { "@type": "Brand", "name": {{ site.title | jsonify }} },
+    "offers": {
+      "@type": "Offer",
+      "price": {{ book.price | jsonify }},
+      "priceCurrency": {{ site.currency | jsonify }},
+      "availability": "https://schema.org/{% if book.status == 'coming-soon' %}OutOfStock{% else %}InStock{% endif %}",
+      "url": {{ book.url | absolute_url | jsonify }}
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+      { "@type": "ListItem", "position": 2, "name": "Books", "item": {{ '/books/' | absolute_url | jsonify }} },
+      { "@type": "ListItem", "position": 3, "name": {{ book.person | jsonify }}, "item": {{ book.url | absolute_url | jsonify }} }
+    ]
+  }
+  </script>

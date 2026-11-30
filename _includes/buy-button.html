@@ -1,0 +1,9 @@
+{%- assign book = include.book -%}
+{%- assign label = book.person | uri_escape -%}
+{%- if book.status == "coming-soon" -%}
+<a class="btn btn-outline {{ include.class }}" href="mailto:{{ site.order_email }}?subject=Notify%20me%3A%20{{ label }}&amp;body=Please%20let%20me%20know%20when%20{{ label }}%20is%20available.">Notify me</a>
+{%- elsif book.checkout_url -%}
+<a class="btn btn-primary {{ include.class }}" href="{{ book.checkout_url }}">Buy Now</a>
+{%- else -%}
+<a class="btn btn-primary {{ include.class }}" href="mailto:{{ site.order_email }}?subject=Order%3A%20{{ label }}&amp;body=Hi!%20I'd%20like%20to%20order%3A%0A%0A{{ label }}%20(%24{{ book.price }})%0AQuantity%3A%201%0A%0AShip%20to%3A%0A">Buy Now</a>
+{%- endif -%}

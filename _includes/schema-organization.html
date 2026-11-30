@@ -1,0 +1,12 @@
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ site.title | jsonify }},
+    "description": "Illustrated stories of ordinary people performing extraordinary acts for God, designed to nurture your child's faith.",
+    "url": {{ '/' | absolute_url | jsonify }},
+    "logo": {{ site.logo | absolute_url | jsonify }},
+    "email": {{ site.order_email | jsonify }},
+    "founder": { "@type": "Person", "name": {{ site.author | jsonify }} }
+  }
+  </script>

@@ -1,0 +1,33 @@
+title: Voyages of Valor
+tagline: Illustrated Christian Biographies for Kids
+description: >-
+  Illustrated children's stories about ordinary people doing extraordinary work
+  for God. True tales of faith to inspire modern families.
+url: https://morganjlopes.github.io
+baseurl: /voyages-of-valor
+lang: en_US
+logo: /assets/img/logo.png
+author: Danielle Lopes
+theme: null
+
+# Buy Now falls back to an order email for any book without a checkout_url.
+order_email: VoyagesOfValor@gmail.com
+currency: USD
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image: /assets/img/og-image.jpg
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

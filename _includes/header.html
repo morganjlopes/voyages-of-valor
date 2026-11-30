@@ -1,0 +1,28 @@
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Voyages of Valor home">
+      <img src="{{ '/assets/img/logo.webp' | relative_url }}" alt="Voyages of Valor" width="720" height="227">
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="{{ '/books/' | relative_url }}"{% if page.url contains "/books/" %} aria-current="page"{% endif %}>Books</a></li>
+        <li><a href="{{ '/#get-involved' | relative_url }}">Get Involved</a></li>
+        <li><a href="{{ '/#faq' | relative_url }}">FAQ</a></li>
+        <li><a href="{{ '/#author' | relative_url }}">About</a></li>
+      </ul>
+      <a class="btn btn-primary nav-buy" href="{{ '/books/' | relative_url }}">Buy Now</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm header-cta" href="{{ '/books/' | relative_url }}">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M6 7h12l-1 13H7L6 7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Buy Now
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <span class="sr-only">Menu</span>
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>

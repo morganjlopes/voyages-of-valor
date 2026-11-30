@@ -1,329 +1,154 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Voyages of Valor | Illustrated Christian biographies for kids</title>
-  <meta name="description" content="Illustrated children's stories about ordinary people doing extraordinary work for God. True tales of faith to inspire modern families.">
-  <meta name="theme-color" content="#3f5147">
-  <script>document.documentElement.classList.add("js");</script>
+---
+preload_image: /assets/img/hero.webp
+---
+{%- assign books = site.pages | where: "layout", "book" | sort: "order" -%}
 
-  <link rel="canonical" href="https://morganjlopes.github.io/voyages-of-valor/">
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <h1>Bold Faith,<br> Brave Hearts</h1>
+        <p class="lede">Illustrated children's stories about ordinary people doing extraordinary work for God. True tales of faith to inspire modern families.</p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="{{ '/books/' | relative_url }}">Buy Now</a>
+          <a class="btn btn-outline" href="#mission">Our Mission</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="{{ '/assets/img/hero.webp' | relative_url }}" width="900" height="1225" fetchpriority="high"
+             alt="Painting of a mother reading a storybook with her three children in a Victorian sitting room">
+      </div>
+    </div>
+  </div>
+</section>
 
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://morganjlopes.github.io/voyages-of-valor/">
-  <meta property="og:site_name" content="Voyages of Valor">
-  <meta property="og:title" content="Voyages of Valor | Bold Faith, Brave Hearts">
-  <meta property="og:description" content="Illustrated children's stories about ordinary people doing extraordinary work for God.">
-  <meta property="og:image" content="https://morganjlopes.github.io/voyages-of-valor/assets/img/og-image.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+<section class="section books" id="books" aria-labelledby="books-title">
+  <div class="container">
+    <h2 id="books-title" class="reveal">Inspirational Stories</h2>
+    <div class="books-head reveal">
+      <h3 class="subhead">Best sellers</h3>
+      <a class="text-link" href="{{ '/books/' | relative_url }}">See all books <span aria-hidden="true">&rarr;</span></a>
+    </div>
 
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <ul class="book-grid" role="list">
+      {%- for book in books %}
+      {% include book-card.html book=book %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Wix+Madefor+Text:wght@400;500;600&display=swap">
-  <link rel="preload" as="image" href="assets/img/hero.webp">
-  <link rel="stylesheet" href="assets/css/styles.css">
+{% include suggest-hero.html %}
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Voyages of Valor",
-    "description": "Illustrated stories of ordinary people performing extraordinary acts for God, designed to nurture your child's faith.",
-    "url": "https://morganjlopes.github.io/voyages-of-valor/",
-    "logo": "https://morganjlopes.github.io/voyages-of-valor/assets/img/logo.png",
-    "email": "VoyagesOfValor@gmail.com",
-    "founder": { "@type": "Person", "name": "Danielle Lopes" }
-  }
-  </script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<section class="section" id="get-involved" aria-labelledby="involved-title">
+  <div class="container">
+    <h2 id="involved-title" class="reveal">Get Involved</h2>
+    <p class="section-intro reveal">Become a patron and help bring the next story to life.</p>
 
-  <header class="site-header" data-header>
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Voyages of Valor home">
-        <img src="assets/img/logo.webp" alt="Voyages of Valor" width="720" height="227">
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Primary">
+    <div class="tiers">
+      <article class="tier tier--seed reveal">
+        <h3>Seed Supporter</h3>
+        <p class="tier-amount">Donate $100+</p>
         <ul>
-          <li><a href="#top">Home</a></li>
-          <li><a href="#books">Books</a></li>
-          <li><a href="#get-involved">Get Involved</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#author">About</a></li>
+          <li>Your name in the &ldquo;Thank you&rdquo; section</li>
+          <li>One signed advance copy of the book</li>
+          <li>Behind-the-scenes updates</li>
         </ul>
-        <a class="btn btn-primary nav-shop" href="https://reclaimingrest.wixsite.com/voyagesofvalor/category/all-products">Shop the collection</a>
-      </nav>
+        <a class="tier-cta" href="mailto:{{ site.order_email }}?subject=Seed%20Supporter%20pledge">Become a Seed Supporter <span aria-hidden="true">&rarr;</span></a>
+      </article>
 
-      <a class="btn btn-primary btn-sm header-cta" href="https://reclaimingrest.wixsite.com/voyagesofvalor/category/all-products">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="M6 7h12l-1 13H7L6 7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        Shop
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-        <span class="sr-only">Menu</span>
-        <span class="nav-toggle-bars" aria-hidden="true"></span>
-      </button>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="container">
-        <div class="hero-card">
-          <div class="hero-copy">
-            <h1>Bold Faith,<br> Brave Hearts</h1>
-            <p class="lede">Illustrated children's stories about ordinary people doing extraordinary work for God. True tales of faith to inspire modern families.</p>
-            <div class="button-row">
-              <a class="btn btn-primary" href="#books">Shop Collection</a>
-              <a class="btn btn-outline" href="#mission">Our Mission</a>
-            </div>
-          </div>
-          <div class="hero-media">
-            <img src="assets/img/hero.webp" width="900" height="1225" fetchpriority="high"
-                 alt="Painting of a mother reading a storybook with her three children in a Victorian sitting room">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section books" id="books" aria-labelledby="books-title">
-      <div class="container">
-        <h2 id="books-title" class="reveal">Inspirational Stories</h2>
-        <div class="books-head reveal">
-          <h3 class="subhead">Best sellers</h3>
-          <a class="text-link" href="https://reclaimingrest.wixsite.com/voyagesofvalor/category/all-products">See all in the shop <span aria-hidden="true">&rarr;</span></a>
-        </div>
-
-        <ul class="book-grid" role="list">
-          <li class="book reveal">
-            <a class="book-link" href="https://reclaimingrest.wixsite.com/voyagesofvalor/product-page/cs-lewis" data-book>
-              <span class="book-cover"><img src="assets/img/cs-lewis.webp" width="640" height="795" loading="lazy" alt="Cover illustration of C.S. Lewis surrounded by a lion and storybook creatures"></span>
-              <span class="book-title">C.S. Lewis</span>
-              <span class="book-price">$16.99</span>
-            </a>
-            <p class="book-desc" hidden>Embark on an enchanting journey into the imaginative world of C.S. Lewis! Discover the magic behind the mind that brought us timeless tales like "The Chronicles of Narnia." Filled with whimsy and wonder, this engaging story introduces young readers to the extraordinary life of the master storyteller whose imagination continues to captivate hearts around the globe. Imagination, courage, kindness, and the joy of discovery are laced throughout C.S. Lewis' life.</p>
-          </li>
-          <li class="book reveal">
-            <a class="book-link" href="https://reclaimingrest.wixsite.com/voyagesofvalor/product-page/david-brainerd" data-book>
-              <span class="book-cover"><img src="assets/img/david-brainerd.webp" width="640" height="775" loading="lazy" alt="Cover illustration of David Brainerd on horseback beneath autumn trees"></span>
-              <span class="book-title">David Brainerd</span>
-              <span class="book-price">$16.99</span>
-            </a>
-            <p class="book-desc" hidden>Embark on an adventure with David Brainerd as he fulfills his missionary calling to Native American tribes. You will witness his unwavering dedication, personal struggles, and profound spirituality as he overcomes language barriers, hostile encounters, and self-doubt. With valuable lessons of faith, courage, and perseverance, this inspiring tale will leave readers motivated to embrace diverse cultures and make a positive impact in the world despite hard times.</p>
-          </li>
-          <li class="book reveal">
-            <a class="book-link" href="https://reclaimingrest.wixsite.com/voyagesofvalor/product-page/sojourner-truth" data-book>
-              <span class="book-cover"><img src="assets/img/sojourner-truth.webp" width="640" height="800" loading="lazy" alt="Cover illustration of a young Sojourner Truth running joyfully through open fields"></span>
-              <span class="book-title">Sojourner Truth</span>
-              <span class="book-price">$16.99</span>
-            </a>
-            <p class="book-desc" hidden>Discover the extraordinary life of Isabella Baumfree, more commonly known as Sojourner Truth. Follow her courageous journey from slavery to freedom as she fights for equality and justice. With vibrant storytelling and beautiful illustrations, this book is a must-read for young readers who want to learn about an incredible woman who changed the world for the sake of "justice for all."</p>
-          </li>
-          <li class="book reveal">
-            <a class="book-link" href="https://reclaimingrest.wixsite.com/voyagesofvalor/product-page/elisabeth-elliot" data-book>
-              <span class="book-cover"><img src="assets/img/elisabeth-elliot.webp" width="640" height="800" loading="lazy" alt="Cover illustration of Elisabeth Elliot walking through the jungles of Ecuador"></span>
-              <span class="book-title">Elisabeth Elliot</span>
-              <span class="book-price">$16.99</span>
-            </a>
-            <p class="book-desc" hidden>Discover the incredible life of Elisabeth Elliot, a brave and devoted missionary who ventured into the jungles of Ecuador to share the love of Jesus. From her childhood filled with missionary stories to her own courageous journey, this book brings Elisabeth's story to life in a captivating way. With themes of faith, adventure, and resilience, it will inspire readers of all ages to follow their own calling and trust in God's plan.</p>
-          </li>
-          <li class="book reveal">
-            <a class="book-link" href="https://reclaimingrest.wixsite.com/voyagesofvalor/product-page/hudson-taylor-pre-order" data-book data-status="New release">
-              <span class="book-cover"><img src="assets/img/hudson-taylor.webp" width="640" height="795" loading="lazy" alt="Cover illustration of Hudson Taylor in China beside a panda and a paper dragon"><span class="badge">New</span></span>
-              <span class="book-title">Hudson Taylor</span>
-              <span class="book-price book-price--muted">Coming soon</span>
-            </a>
-            <p class="book-desc" hidden>Venture into the heart of China with this inspiring story about Hudson Taylor, doctor and disciple! From early dreams of distant lands to life-saving care in dusty villages, Hudson's journey is one of faith, compassion, and unshakable purpose. With a doctor's heart and a disciple's boldness, he crossed oceans and cultures to bring hope where few dared to go. Like the Apostle Paul, he became as one of the Chinese people to share the hope of Christ, and his humble service changed generations.</p>
-          </li>
+      <article class="tier tier--sponsor reveal">
+        <h3>Story Sponsor</h3>
+        <p class="tier-amount">Donate $300+</p>
+        <ul>
+          <li>All Seed Supporter perks included</li>
+          <li>Early access to the first several digital pages</li>
         </ul>
-      </div>
-    </section>
+        <a class="tier-cta" href="mailto:{{ site.order_email }}?subject=Story%20Sponsor%20pledge">Become a Story Sponsor <span aria-hidden="true">&rarr;</span></a>
+      </article>
 
-    <section class="band band-ink suggest" aria-labelledby="suggest-title">
-      <div class="container">
-        <div class="suggest-card reveal">
-          <h2 id="suggest-title">Suggest a Hero</h2>
-          <p>Have a suggestion for a Christian hero for our upcoming books? We would love to hear your ideas and celebrate the lives of ordinary people who follow God.</p>
-          <a class="btn btn-primary" href="mailto:VoyagesOfValor@gmail.com?subject=Hero%20suggestion%20for%20Voyages%20of%20Valor&amp;body=Hero%20I'd%20love%20to%20see%3A%20%0A%0AWhy%20their%20story%20matters%3A%20">Share your suggestion</a>
-        </div>
-      </div>
-    </section>
+      <article class="tier tier--legacy reveal">
+        <h3>Legacy Builder</h3>
+        <p class="tier-amount">Donate $1,000+</p>
+        <ul>
+          <li>All Story Sponsor perks included</li>
+          <li>Your name featured on the Dedication Page</li>
+          <li>Three total signed copies of the finished book</li>
+          <li>Recognition on the Voyages of Valor website</li>
+        </ul>
+        <a class="tier-cta" href="mailto:{{ site.order_email }}?subject=Legacy%20Builder%20pledge">Become a Legacy Builder <span aria-hidden="true">&rarr;</span></a>
+      </article>
 
-    <section class="section" id="get-involved" aria-labelledby="involved-title">
-      <div class="container">
-        <h2 id="involved-title" class="reveal">Get Involved</h2>
-        <p class="section-intro reveal">Become a patron and help bring the next story to life.</p>
-
-        <div class="tiers">
-          <article class="tier tier--seed reveal">
-            <h3>Seed Supporter</h3>
-            <p class="tier-amount">Donate $100+</p>
-            <ul>
-              <li>Your name in the &ldquo;Thank you&rdquo; section</li>
-              <li>One signed advance copy of the book</li>
-              <li>Behind-the-scenes updates</li>
-            </ul>
-            <a class="tier-cta" href="mailto:VoyagesOfValor@gmail.com?subject=Seed%20Supporter%20pledge">Become a Seed Supporter <span aria-hidden="true">&rarr;</span></a>
-          </article>
-
-          <article class="tier tier--sponsor reveal">
-            <h3>Story Sponsor</h3>
-            <p class="tier-amount">Donate $300+</p>
-            <ul>
-              <li>All Seed Supporter perks included</li>
-              <li>Early access to the first several digital pages</li>
-            </ul>
-            <a class="tier-cta" href="mailto:VoyagesOfValor@gmail.com?subject=Story%20Sponsor%20pledge">Become a Story Sponsor <span aria-hidden="true">&rarr;</span></a>
-          </article>
-
-          <article class="tier tier--legacy reveal">
-            <h3>Legacy Builder</h3>
-            <p class="tier-amount">Donate $1,000+</p>
-            <ul>
-              <li>All Story Sponsor perks included</li>
-              <li>Your name featured on the Dedication Page</li>
-              <li>Three total signed copies of the finished book</li>
-              <li>Recognition on the Voyages of Valor website</li>
-            </ul>
-            <a class="tier-cta" href="mailto:VoyagesOfValor@gmail.com?subject=Legacy%20Builder%20pledge">Become a Legacy Builder <span aria-hidden="true">&rarr;</span></a>
-          </article>
-
-          <article class="tier tier--founder reveal">
-            <h3>Founder</h3>
-            <p class="tier-amount">Donate $1,500+</p>
-            <ul>
-              <li>All Legacy Builder perks included</li>
-              <li>Five signed copies total</li>
-              <li>Input on character design and hero choices</li>
-              <li>Recognition as a Founding Patron</li>
-            </ul>
-            <a class="tier-cta" href="mailto:VoyagesOfValor@gmail.com?subject=Founder%20pledge">Become a Founder <span aria-hidden="true">&rarr;</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section mission" id="mission" aria-labelledby="mission-title">
-      <div class="container">
-        <h2 id="mission-title" class="center reveal">Stories Rooted in Purpose</h2>
-        <div class="pillars">
-          <article class="pillar reveal">
-            <div class="pillar-art"><img src="assets/img/icon-biblical.webp" width="560" height="485" loading="lazy" alt=""></div>
-            <h3>Based on Biblical Principles</h3>
-            <p>These books showcase amazing men and women from around the world doing extraordinary things, depicting principles like trust, courage, and love.</p>
-          </article>
-          <article class="pillar reveal">
-            <div class="pillar-art"><img src="assets/img/icon-stories.webp" width="560" height="192" loading="lazy" alt=""></div>
-            <h3>True Stories of Faith</h3>
-            <p>Our stories are full of real historical heroes doing great things for God. Ordinary men and women knowing Him and making Him known.</p>
-          </article>
-          <article class="pillar reveal">
-            <div class="pillar-art"><img src="assets/img/icon-family.webp" width="560" height="383" loading="lazy" alt=""></div>
-            <h3>Veteran and Mom Owned</h3>
-            <p>As a husband and wife team, we aim to show children the unique calling of ordinary people doing extraordinary things for God.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
-      <div class="container narrow">
-        <h2 id="faq-title" class="reveal">Frequently Asked Questions</h2>
-        <div class="faq reveal">
-          <details open>
-            <summary>What are the books about?</summary>
-            <p>These books tell the story of ordinary men and women doing extraordinary things for God. Take an adventure with some of history's heroes and watch how the Kingdom of God unfolds!</p>
-          </details>
-          <details>
-            <summary>How long do they take to read?</summary>
-            <p>A 10-minute adventure before bed or in between school lessons. These books are living biographies for children, so they encourage conversations, questions, and discussions.</p>
-          </details>
-          <details>
-            <summary>How do you select each person?</summary>
-            <p>Each story is based on true accounts of ordinary people doing extraordinary things for God. Every depicted individual has positively impacted the world through their faith and steps of obedience.</p>
-          </details>
-          <details>
-            <summary>How much do they cost?</summary>
-            <p>Books generally cost $16.99&ndash;$18.99 USD plus shipping and handling. You pick the stories your family loves and the delivery speed that suits your needs best!</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band-ink author" id="author" aria-labelledby="author-title">
-      <div class="container author-grid">
-        <img class="author-photo reveal" src="assets/img/author.webp" width="720" height="1080" loading="lazy" alt="Portrait of author Danielle Lopes smiling">
-        <div class="author-copy reveal">
-          <p class="eyebrow">Jesus follower. Homeschool Mom. Marine Wife.</p>
-          <h2 id="author-title">Meet the Author</h2>
-          <p>Hey, I am Danielle Lopes. When my daughter was young, I constantly searched for age-appropriate, inspiring tales of Christians taking bold steps in their faith. My hope was to surround my daughter with living stories of people responding to God's call on their lives and taking courageous action. With so few options, we eventually decided to take a leap of faith ourselves and create the books we searched so hard to find.</p>
-          <a class="btn btn-sage" href="https://reclaimingrest.wixsite.com/voyagesofvalor/category/all-products">Order Now</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section paylater-section" aria-labelledby="paylater-title">
-      <div class="container">
-        <div class="paylater reveal">
-          <h2 id="paylater-title">Get it now, pay later</h2>
-          <p>For orders over $35.00, select installments at checkout to split your purchase over time.</p>
-          <p class="paylater-fine">No fees. No credit impact. Subject to eligibility via Affirm.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img src="assets/img/logo.webp" width="720" height="227" loading="lazy" alt="Voyages of Valor">
-          <p>Illustrated stories of ordinary people performing extraordinary acts for God, designed to nurture your child's faith.</p>
-        </div>
-        <div>
-          <h2 class="footer-heading">Contact</h2>
-          <ul role="list">
-            <li><a href="mailto:VoyagesOfValor@gmail.com">VoyagesOfValor@gmail.com</a></li>
-            <li>Veteran and Mom Owned Bookstore</li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer-heading">Support</h2>
-          <ul role="list">
-            <li><a href="https://reclaimingrest.wixsite.com/voyagesofvalor/category/all-products">Shop the collection</a></li>
-            <li><a href="#get-involved">Become a patron</a></li>
-            <li><a href="mailto:VoyagesOfValor@gmail.com?subject=Hero%20suggestion%20for%20Voyages%20of%20Valor">Suggest a hero</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; <span data-year>2026</span> Voyages of Valor. Artisanal books for young believers. All rights reserved.</p>
-      </div>
+      <article class="tier tier--founder reveal">
+        <h3>Founder</h3>
+        <p class="tier-amount">Donate $1,500+</p>
+        <ul>
+          <li>All Legacy Builder perks included</li>
+          <li>Five signed copies total</li>
+          <li>Input on character design and hero choices</li>
+          <li>Recognition as a Founding Patron</li>
+        </ul>
+        <a class="tier-cta" href="mailto:{{ site.order_email }}?subject=Founder%20pledge">Become a Founder <span aria-hidden="true">&rarr;</span></a>
+      </article>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <dialog class="book-dialog" id="book-dialog" aria-labelledby="book-dialog-title">
-    <div class="book-dialog-inner">
-      <button class="dialog-close" type="button" aria-label="Close" data-dialog-close>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-      <div class="book-dialog-cover"><img alt="" data-field="img"></div>
-      <div class="book-dialog-body">
-        <p class="eyebrow" data-field="status">Illustrated living biography</p>
-        <h2 id="book-dialog-title" data-field="title"></h2>
-        <p class="book-dialog-price" data-field="price"></p>
-        <p data-field="desc"></p>
-        <a class="btn btn-primary" data-field="buy" href="#">View in shop</a>
-      </div>
+<section class="section mission" id="mission" aria-labelledby="mission-title">
+  <div class="container">
+    <h2 id="mission-title" class="center reveal">Stories Rooted in Purpose</h2>
+    <div class="pillars">
+      <article class="pillar reveal">
+        <div class="pillar-art"><img src="{{ '/assets/img/icon-biblical.webp' | relative_url }}" width="560" height="485" loading="lazy" alt=""></div>
+        <h3>Based on Biblical Principles</h3>
+        <p>These books showcase amazing men and women from around the world doing extraordinary things, depicting principles like trust, courage, and love.</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="pillar-art"><img src="{{ '/assets/img/icon-stories.webp' | relative_url }}" width="560" height="192" loading="lazy" alt=""></div>
+        <h3>True Stories of Faith</h3>
+        <p>Our stories are full of real historical heroes doing great things for God. Ordinary men and women knowing Him and making Him known.</p>
+      </article>
+      <article class="pillar reveal">
+        <div class="pillar-art"><img src="{{ '/assets/img/icon-family.webp' | relative_url }}" width="560" height="383" loading="lazy" alt=""></div>
+        <h3>Veteran and Mom Owned</h3>
+        <p>As a husband and wife team, we aim to show children the unique calling of ordinary people doing extraordinary things for God.</p>
+      </article>
     </div>
-  </dialog>
+  </div>
+</section>
 
-  <script src="assets/js/main.js" defer></script>
-</body>
-</html>
+<section class="section faq-section" id="faq" aria-labelledby="faq-title">
+  <div class="container narrow">
+    <h2 id="faq-title" class="reveal">Frequently Asked Questions</h2>
+    <div class="faq reveal">
+      <details open>
+        <summary>What are the books about?</summary>
+        <p>These books tell the story of ordinary men and women doing extraordinary things for God. Take an adventure with some of history's heroes and watch how the Kingdom of God unfolds!</p>
+      </details>
+      <details>
+        <summary>How long do they take to read?</summary>
+        <p>A 10-minute adventure before bed or in between school lessons. These books are living biographies for children, so they encourage conversations, questions, and discussions.</p>
+      </details>
+      <details>
+        <summary>How do you select each person?</summary>
+        <p>Each story is based on true accounts of ordinary people doing extraordinary things for God. Every depicted individual has positively impacted the world through their faith and steps of obedience.</p>
+      </details>
+      <details>
+        <summary>How much do they cost?</summary>
+        <p>Books generally cost $16.99&ndash;$18.99 USD plus shipping and handling. You pick the stories your family loves and the delivery speed that suits your needs best! <a href="{{ '/books/' | relative_url }}">Browse all books</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="band band-ink author" id="author" aria-labelledby="author-title">
+  <div class="container author-grid">
+    <img class="author-photo reveal" src="{{ '/assets/img/author.webp' | relative_url }}" width="720" height="1080" loading="lazy" alt="Portrait of author Danielle Lopes smiling">
+    <div class="author-copy reveal">
+      <p class="eyebrow">Jesus follower. Homeschool Mom. Marine Wife.</p>
+      <h2 id="author-title">Meet the Author</h2>
+      <p>Hey, I am Danielle Lopes. When my daughter was young, I constantly searched for age-appropriate, inspiring tales of Christians taking bold steps in their faith. My hope was to surround my daughter with living stories of people responding to God's call on their lives and taking courageous action. With so few options, we eventually decided to take a leap of faith ourselves and create the books we searched so hard to find.</p>
+      <a class="btn btn-sage" href="{{ '/books/' | relative_url }}">Buy Now</a>
+    </div>
+  </div>
+</section>
