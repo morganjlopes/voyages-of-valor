@@ -1,5 +1,6 @@
 ---
-preload_image: /assets/img/hero.webp
+hero_image: /assets/img/hero.webp
+hero_sizes: "(max-width: 900px) calc(100vw - 80px), 520px"
 ---
 {%- assign books = site.pages | where: "layout", "book" | sort: "order" -%}
 
@@ -15,7 +16,9 @@ preload_image: /assets/img/hero.webp
         </div>
       </div>
       <div class="hero-media">
-        <img src="{{ '/assets/img/hero.webp' | relative_url }}" width="900" height="1225" fetchpriority="high"
+        <img src="{{ '/assets/img/hero.webp' | relative_url }}"
+             srcset="{{ '/assets/img/hero-480.webp' | relative_url }} 480w, {{ '/assets/img/hero-720.webp' | relative_url }} 720w, {{ '/assets/img/hero.webp' | relative_url }} 900w"
+             sizes="{{ page.hero_sizes }}" width="900" height="1225" fetchpriority="high"
              alt="Painting of a mother reading a storybook with her three children in a Victorian sitting room">
       </div>
     </div>
@@ -99,17 +102,17 @@ preload_image: /assets/img/hero.webp
     <h2 id="mission-title" class="center reveal">Stories Rooted in Purpose</h2>
     <div class="pillars">
       <article class="pillar reveal">
-        <div class="pillar-art"><img src="{{ '/assets/img/icon-biblical.webp' | relative_url }}" width="560" height="485" loading="lazy" alt=""></div>
+        <div class="pillar-art"><img src="{{ '/assets/img/icon-biblical.webp' | relative_url }}" srcset="{{ '/assets/img/icon-biblical-290.webp' | relative_url }} 290w, {{ '/assets/img/icon-biblical.webp' | relative_url }} 560w" sizes="290px" width="560" height="485" loading="lazy" decoding="async" alt=""></div>
         <h3>Based on Biblical Principles</h3>
         <p>These books showcase amazing men and women from around the world doing extraordinary things, depicting principles like trust, courage, and love.</p>
       </article>
       <article class="pillar reveal">
-        <div class="pillar-art"><img src="{{ '/assets/img/icon-stories.webp' | relative_url }}" width="560" height="192" loading="lazy" alt=""></div>
+        <div class="pillar-art"><img src="{{ '/assets/img/icon-stories.webp' | relative_url }}" srcset="{{ '/assets/img/icon-stories-290.webp' | relative_url }} 290w, {{ '/assets/img/icon-stories.webp' | relative_url }} 560w" sizes="290px" width="560" height="192" loading="lazy" decoding="async" alt=""></div>
         <h3>True Stories of Faith</h3>
         <p>Our stories are full of real historical heroes doing great things for God. Ordinary men and women knowing Him and making Him known.</p>
       </article>
       <article class="pillar reveal">
-        <div class="pillar-art"><img src="{{ '/assets/img/icon-family.webp' | relative_url }}" width="560" height="383" loading="lazy" alt=""></div>
+        <div class="pillar-art"><img src="{{ '/assets/img/icon-family.webp' | relative_url }}" srcset="{{ '/assets/img/icon-family-290.webp' | relative_url }} 290w, {{ '/assets/img/icon-family.webp' | relative_url }} 560w" sizes="290px" width="560" height="383" loading="lazy" decoding="async" alt=""></div>
         <h3>Veteran and Mom Owned</h3>
         <p>As a husband and wife team, we aim to show children the unique calling of ordinary people doing extraordinary things for God.</p>
       </article>
@@ -143,7 +146,10 @@ preload_image: /assets/img/hero.webp
 
 <section class="band band-ink author" id="author" aria-labelledby="author-title">
   <div class="container author-grid">
-    <img class="author-photo reveal" src="{{ '/assets/img/author.webp' | relative_url }}" width="720" height="1080" loading="lazy" alt="Portrait of author Danielle Lopes smiling">
+    <img class="author-photo reveal" src="{{ '/assets/img/author.webp' | relative_url }}"
+         srcset="{{ '/assets/img/author-480.webp' | relative_url }} 480w, {{ '/assets/img/author.webp' | relative_url }} 720w"
+         sizes="(max-width: 900px) min(420px, calc(100vw - 48px)), 460px"
+         width="720" height="1080" loading="lazy" decoding="async" alt="Portrait of author Danielle Lopes smiling">
     <div class="author-copy reveal">
       <p class="eyebrow">Jesus follower. Homeschool Mom. Marine Wife.</p>
       <h2 id="author-title">Meet the Author</h2>

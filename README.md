@@ -15,7 +15,8 @@ _layouts/default.html    <head>, header, footer
 _layouts/book.html       individual book page
 _includes/               header, footer, book card, Buy Now button, structured data
 assets/css/styles.css    design tokens live at the top in :root
-assets/img/              WebP images; og/ holds per-book social preview images
+assets/fonts/            self-hosted Fraunces and Wix Madefor Text (SIL Open Font License)
+assets/img/              WebP images in several widths; og/ holds per-book social preview images
 ```
 
 ## Run it locally
@@ -30,7 +31,14 @@ Then open http://localhost:4000/voyages-of-valor/. The `Gemfile` pins the same J
 ## Add a book
 
 1. Copy any file in `books/` to `books/<slug>.md` and update `permalink`, `person`, `title`, `description`, `blurb`, `order`, `price`, `themes` and the cover fields.
-2. Add the cover at about 640px wide: `magick cover.png -resize 640x -quality 80 assets/img/<slug>.webp`.
+2. Add the cover in three widths. Phones load the smaller ones, so all three must exist:
+
+   ```bash
+   magick cover.png -resize 640x -quality 80 assets/img/<slug>.webp
+   magick cover.png -resize 480x -quality 78 assets/img/<slug>-480.webp
+   magick cover.png -resize 320x -quality 78 assets/img/<slug>-320.webp
+   ```
+
 3. Add a 1200x630 social image at `assets/img/og/<slug>.jpg`.
 
 The book then shows up on the home page, the `/books/` listing, the footer, "More voyages", and `sitemap.xml` automatically.

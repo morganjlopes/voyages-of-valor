@@ -29,7 +29,11 @@ permalink: /books/
       {%- if book.status == "coming-soon" -%}{%- assign coming_soon = true -%}{%- endif %}
       <li class="book-row reveal">
         <a class="book-row-cover" href="{{ book.url | relative_url }}" tabindex="-1" aria-hidden="true">
-          <img src="{{ book.cover | relative_url }}" width="{{ book.cover_width }}" height="{{ book.cover_height }}" loading="{% if forloop.index > 2 %}lazy{% else %}eager{% endif %}" alt="">
+          {%- if forloop.index > 2 %}
+          {% include cover.html book=book decorative=true sizes="(max-width: 600px) 84px, 220px" %}
+          {%- else %}
+          {% include cover.html book=book decorative=true eager=true sizes="(max-width: 600px) 84px, 220px" %}
+          {%- endif %}
           {%- if coming_soon %}<span class="badge">New</span>{% endif %}
         </a>
         <div class="book-row-body">

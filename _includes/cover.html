@@ -1,0 +1,8 @@
+{%- assign book = include.book -%}
+{%- assign base = book.cover | remove: ".webp" -%}
+<img src="{{ book.cover | relative_url }}"
+     srcset="{{ base | append: '-320.webp' | relative_url }} 320w, {{ base | append: '-480.webp' | relative_url }} 480w, {{ book.cover | relative_url }} 640w"
+     sizes="{{ include.sizes | default: '210px' }}"
+     width="{{ book.cover_width }}" height="{{ book.cover_height }}"
+     {% if include.priority %}fetchpriority="high"{% elsif include.eager %}loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
+     alt="{% unless include.decorative %}{{ book.cover_alt }}{% endunless %}">

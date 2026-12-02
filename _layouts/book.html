@@ -17,7 +17,7 @@ layout: default
 
     <div class="book-hero">
       <div class="book-hero-cover">
-        <img src="{{ page.cover | relative_url }}" width="{{ page.cover_width }}" height="{{ page.cover_height }}" fetchpriority="high" alt="{{ page.cover_alt }}">
+        {% include cover.html book=page priority=true sizes="(max-width: 600px) 200px, (max-width: 900px) 260px, 380px" %}
         {%- if coming_soon %}<span class="badge">New</span>{% endif %}
       </div>
       <div class="book-hero-copy">
@@ -31,7 +31,7 @@ layout: default
           {%- endif -%}
         </p>
         <p class="lede">{{ page.blurb }}</p>
-        <div class="button-row">
+        <div class="button-row" data-buy-anchor>
           {% include buy-button.html book=page %}
           <a class="btn btn-outline" href="{{ '/books/' | relative_url }}">All books</a>
         </div>
@@ -62,10 +62,18 @@ layout: default
     </div>
     <ul class="book-grid book-grid--four" role="list">
       {%- for book in other_books limit: 4 %}
-      {% include book-card.html book=book %}
+      {% include book-card.html book=book sizes="(max-width: 1080px) 200px, 270px" %}
       {%- endfor %}
     </ul>
   </div>
 </section>
 
 {% include suggest-hero.html %}
+
+<div class="buy-bar" data-buy-bar>
+  <p class="buy-bar-info">
+    <span class="buy-bar-title">{{ page.person }}</span>
+    <span class="buy-bar-price">{% if coming_soon %}Coming soon{% else %}${{ page.price }}{% endif %}</span>
+  </p>
+  {% include buy-button.html book=page class="btn-sm" %}
+</div>

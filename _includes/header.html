@@ -1,7 +1,10 @@
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="Voyages of Valor home">
-      <img src="{{ '/assets/img/logo.webp' | relative_url }}" alt="Voyages of Valor" width="720" height="227">
+      <img src="{{ '/assets/img/logo.webp' | relative_url }}"
+           srcset="{{ '/assets/img/logo-240.webp' | relative_url }} 240w, {{ '/assets/img/logo.webp' | relative_url }} 480w"
+           sizes="(max-width: 600px) 128px, (max-width: 900px) 148px, 172px"
+           width="480" height="151" alt="Voyages of Valor">
     </a>
 
     <nav class="site-nav" id="site-nav" aria-label="Primary">

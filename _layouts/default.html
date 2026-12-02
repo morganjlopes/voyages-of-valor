@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#3f5147">
-  <script>document.documentElement.classList.add("js");</script>
   {% seo %}
   <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Wix+Madefor+Text:wght@400;500;600&display=swap">
-  {%- if page.preload_image %}
-  <link rel="preload" as="image" href="{{ page.preload_image | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/fraunces-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/wix-madefor-text-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {%- if page.hero_image %}
+  {%- assign hero_base = page.hero_image | remove: ".webp" %}
+  <link rel="preload" as="image" fetchpriority="high"
+        imagesrcset="{{ hero_base | append: '-480.webp' | relative_url }} 480w, {{ hero_base | append: '-720.webp' | relative_url }} 720w, {{ page.hero_image | relative_url }} 900w"
+        imagesizes="{{ page.hero_sizes }}">
   {%- endif %}
   <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- if page.url == "/" %}
@@ -23,7 +24,7 @@
   {% include schema-book.html book=page %}
   {%- endif %}
 </head>
-<body>
+<body class="layout-{{ page.layout }}">
   <a class="skip-link" href="#main">Skip to content</a>
   {% include header.html %}
 

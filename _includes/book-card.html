@@ -2,7 +2,7 @@
 <li class="book reveal">
   <a class="book-link" href="{{ book.url | relative_url }}">
     <span class="book-cover">
-      <img src="{{ book.cover | relative_url }}" width="{{ book.cover_width }}" height="{{ book.cover_height }}" loading="lazy" alt="{{ book.cover_alt }}">
+      {% include cover.html book=book sizes=include.sizes %}
       {%- if book.status == "coming-soon" %}<span class="badge">New</span>{% endif %}
     </span>
     <span class="book-title">{{ book.person }}</span>
