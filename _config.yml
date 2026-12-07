@@ -14,6 +14,9 @@ theme: null
 order_email: VoyagesOfValor@gmail.com
 currency: USD
 
+# Pre-launch feedback widget on every page; delete this line to remove it.
+pinpoint_embed: https://www.pinpointplugin.com/embed/EkdC2oW629eWqQPMhSBN9uxd.js
+
 defaults:
   - scope:
       path: ""
